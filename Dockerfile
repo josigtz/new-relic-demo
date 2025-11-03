@@ -2,6 +2,11 @@
 FROM eclipse-temurin:21-jdk-alpine AS build
 WORKDIR /src
 COPY . .
+
+RUN apk add --no-cache dos2unix \
+ && dos2unix mvnw \
+ && chmod +x mvnw \
+
 RUN ./mvnw -q -DskipTests clean package
 
 # ---- runtime stage (Alpine JRE) ----
